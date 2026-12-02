@@ -181,13 +181,29 @@ footer{background:var(--butter);color:var(--deep);padding:0 0 40px;font-size:14p
   .rv{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+
+/* more work */
+.more{background:var(--snow);color:var(--deep);padding:100px 0 90px}
+.more h2{font:800 clamp(30px,4.4vw,56px)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:12px}
+.more .sub{max-width:60ch;margin-bottom:34px;color:#3b4a40}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mc{background:#fff;border:2px solid var(--deep);border-radius:22px;padding:24px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.mc:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:8px 8px 0 var(--blue)}
+.mc .tag{align-self:flex-start;font:700 11px var(--display);letter-spacing:.04em;text-transform:uppercase;background:var(--butter);color:var(--deep);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.mc .tag.v{background:var(--blue);color:#fff}
+.mc h3{font:800 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:10px}
+.mc p{font-size:15.5px;line-height:1.5;margin-bottom:10px}
+.mc .st{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--blue)}
+.mc .nt{font-size:13px;font-style:italic;color:#5a6a5e;margin-bottom:8px}
+@media (max-width:1060px){.mg{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.mg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <nav class="top" aria-label="Main">
   <a class="logo" href="#top">KA</a>
-  <div class="links"><a href="#work">Work</a><a href="#tools">Tools</a><a href="#path">Background</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#more">More work</a><a href="#tools">Tools</a><a href="#path">Background</a><a href="#contact">Contact</a></div>
 </nav>
 
 <main id="top">
@@ -371,6 +387,27 @@ footer{background:var(--butter);color:var(--deep);padding:0 0 40px;font-size:14p
         <line x1="30" y1="240" x2="450" y2="240" stroke="#07140f" stroke-width="3"/>
       </svg>
     </div></div>
+  </div>
+</section>
+
+<section class="more" id="more" aria-label="More work">
+  <div class="wrap">
+    <h2 class="rv">More of what I have built</h2>
+    <p class="sub rv">The five systems above are the headline builds. These are the rest: automations, a Python app, research and the Vantagee AI projects. Results marked simulated or modelled are not client results.</p>
+    <div class="mg">
+    <article class="mc rv"><span class="tag">Automation</span><h3>Calendar Intelligence</h3><p>A Make.com scenario that watches Gmail for interview confirmations and meeting requests, extracts the date, time and sender, and creates the Google Calendar event automatically.</p><div class="st">Make.com · Gmail API · Google Calendar API</div></article>
+    <article class="mc rv"><span class="tag">Outreach</span><h3>Cold Email Outreach Pipeline</h3><p>Replaced hand-written pitches (5-6 a day) with a system: a multi-variable Claude prompt rewrites B2B copy by industry and company size, Make.com pulls contacts from Google Sheets and sends through Gmail. Result in my BD internship: 25+ qualified leads, 5 in active deal discussions.</p><div class="st">Make.com · Claude · Google Docs/Sheets · Gmail</div></article>
+    <article class="mc rv"><span class="tag">Content</span><h3>LinkedIn Content Engine</h3><p>Chains Claude and Gemini in Make.com to draft niche-specific LinkedIn posts and publish them on a schedule, with prompts tuned for tone, format and relevance.</p><div class="st">Make.com · Claude · Gemini · LinkedIn API</div></article>
+    <article class="mc rv"><span class="tag">Finance</span><h3>Algorithmic Trading System in n8n</h3><p>A 7-branch n8n workflow for swing trading: screens a watchlist on daily candles (breakouts, EMA, RSI), sizes positions on a 1.5% capital-at-risk rule, sends Telegram tickets, and enforces Day 15 and Day 18 time stops with a trade journal in n8n Data Tables.</p><p class="nt">A systems build, not investment advice; no performance claim is made.</p><div class="st">n8n · Telegram Bot API · Zerodha Kite / Yahoo Finance · Webhooks</div></article>
+    <article class="mc rv"><span class="tag">Content</span><h3>Campaign Localization Engine</h3><p>Weekly n8n workflow that takes structured campaign briefs, uses Gemini to adapt copy for regional markets with brand-voice safeguards, and delivers it to Google Drive and Slack.</p><div class="st">n8n · Gemini · Google Drive · Slack</div></article>
+    <article class="mc rv"><span class="tag">Python</span><h3>Receipt-to-Invoice Converter</h3><p>A local web app that reads a receipt image with Tesseract OCR, lets you fix the extracted store, date and line items, recalculates tax and totals in INR, and exports PDF, CSV or Excel. No paid APIs, no cloud.</p><div class="st">Python · Streamlit · Tesseract · OpenCV · Pandas</div></article>
+    <article class="mc rv"><span class="tag v">Vantagee AI</span><h3>Industry Automation Demo Library</h3><p>Seven production-style Make.com scenarios (interior design, electrical wholesale, caf&eacute;, auto service, hospitality, AV rental, procurement), 16 to 27 modules each, with master switches, live-state rechecks, duplicate-safe delivery and audit logs.</p><p class="nt">Messages go to a demo inbox only. No ROI is claimed.</p><div class="st">Make.com · Google Sheets · Gmail · JSON</div></article>
+    <article class="mc rv"><span class="tag v">Vantagee AI</span><h3>SMB Lead-Finder Agent</h3><p>A daily 10:00 AM IST agent that finds local businesses without a website and logs them to a Google Sheet for outreach, deployed on GitHub Actions so it runs unattended.</p><div class="st">Python · Google Places API · Google Sheets · GitHub Actions</div></article>
+    <article class="mc rv"><span class="tag v">Vantagee AI</span><h3>Financial AI Agent &amp; Content Automations</h3><p>A Telegram financial agent (Yahoo Finance + GPT-4o), a Make.com competitor-intelligence scenario, and a scheduled content engine that researches reels with Apify and emails AI-drafted scripts.</p><div class="st">Telegram · GPT-4o · Make.com · Apify</div></article>
+    <article class="mc rv"><span class="tag v">Vantagee AI</span><h3>Prompt Quest</h3><p>Design and prototype of a B2B applied-AI learning platform: every chapter ends in a practical prompt assessment on real business scenarios, graded by an LLM with feedback pointing back to the lesson. No multiple choice.</p><p class="nt">Prototype stage.</p><div class="st">LLM grading · Course design · Prototypes for schools and universities</div></article>
+    <article class="mc rv"><span class="tag">Research</span><h3>Event Study: Market Reaction to Ratan Tata&rsquo;s Passing</h3><p>Co-authored with Prof. Gyanamayee Panigrahi. Abnormal returns (AR, AAR, CAR) across listed Tata Group companies under market-adjusted and CAPM models over a 30-day pre and 10-day post window. Presented at 2 academic conferences; publication in progress.</p><div class="st">Event-study methodology · CAPM · Statistical testing</div></article>
+    <article class="mc rv"><span class="tag">Research</span><h3>Research E-Poster</h3><p>A conference-ready research e-poster produced in 24 hours from existing paper data, using Google Studio and Claude.</p><div class="st">Google Studio · Claude</div></article>
+    </div>
   </div>
 </section>
 
